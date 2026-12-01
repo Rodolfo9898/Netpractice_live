@@ -155,12 +155,12 @@ project's repository.
 - `License`: the content is provided by 42 for the curriculum, and it is not authorized
   to be duplicated, modified or used in any other context. It comes with the archive, and
   `run.sh` extracts it next to the pages.
-- `man python3` (`-m http.server`), `man ss`, `man tar`
+- [`man python3`](https://man.archlinux.org/man/python3.1) (`-m http.server`), [`man ss`](https://man.archlinux.org/man/ss.8), [`man tar`](https://man.archlinux.org/man/tar.1)
 - Networking concepts the levels are about:
-  - TCP/IP addressing - https://datatracker.ietf.org/doc/html/rfc791
-  - Subnet masks and CIDR notation - https://datatracker.ietf.org/doc/html/rfc4632
-  - Private addresses - https://datatracker.ietf.org/doc/html/rfc1918
-  - Default gateway - https://en.wikipedia.org/wiki/Default_gateway
-  - Routing tables - https://en.wikipedia.org/wiki/Routing_table
-  - Routers and switches - https://en.wikipedia.org/wiki/Network_switch
-  - The OSI model - https://en.wikipedia.org/wiki/OSI_model
+  - [TCP/IP addressing](https://datatracker.ietf.org/doc/html/rfc791)
+  - [Subnet masks and CIDR notation](https://datatracker.ietf.org/doc/html/rfc4632)
+  - [Private addresses](https://datatracker.ietf.org/doc/html/rfc1918)
+  - [Default gateway](https://en.wikipedia.org/wiki/Default_gateway)
+  - [Routing tables](https://en.wikipedia.org/wiki/Routing_table)
+  - [Routers and switches](https://en.wikipedia.org/wiki/Network_switch)
+  - [The OSI model](https://en.wikipedia.org/wiki/OSI_model)
