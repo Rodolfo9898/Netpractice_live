@@ -1,6 +1,6 @@
 # shellcheck shell=bash
 #
-# destroy.sh - the opposite of site.sh: takes the site out of this folder, so that only what git keeps is left (run.sh, src/, the
+# destroy.sh - the opposite of site.sh: takes the site out of this folder, so that only what git keeps is left (run.sh, sources/, the
 # README). Sourced by run.sh (it only defines functions), which does it when the server stops. Needs log.sh and archive.sh, and the
 # archive read (archive_find, archive_list). Variables it sets:
 #   REMOVED   how many files it removed

@@ -23,14 +23,14 @@ What git keeps:
 
 | File | What it is |
 |---|---|
-| `src/net_practice.1.9.tgz` | The archive from the intranet, untouched: the only copy of the site in git |
+| `sources/net_practice.1.9.tgz` | The archive from the intranet, untouched: the only copy of the site in git |
 | `run.sh` | The main: loads the modules, makes sure the site is all at the root (extracting what is missing), starts a local web server on a free port and opens the browser on it, and removes the site when the server stops |
-| `src/sh/log.sh` | The messages, and the errors that stop everything |
-| `src/sh/archive.sh` | Finds the archive in `src/`, reads and checks its list of files, says where each one goes, and unpacks it to read from |
-| `src/sh/site.sh` | Checks that the site is all at the root, and extracts from the archive what is missing |
-| `src/sh/destroy.sh` | The opposite: removes the site from the root, so that only what git keeps is left |
-| `src/sh/server.sh` | Finds a free port, starts the web server and opens the browser: what the `run.sh` of the intranet does |
-| `.gitignore` | Ignores everything at the root but `run.sh`, `src/` and the README, so the extracted site is never committed |
+| `sources/sh/log.sh` | The messages, and the errors that stop everything |
+| `sources/sh/archive.sh` | Finds the archive in `sources/`, reads and checks its list of files, says where each one goes, and unpacks it to read from |
+| `sources/sh/site.sh` | Checks that the site is all at the root, and extracts from the archive what is missing |
+| `sources/sh/destroy.sh` | The opposite: removes the site from the root, so that only what git keeps is left |
+| `sources/sh/server.sh` | Finds a free port, starts the web server and opens the browser: what the `run.sh` of the intranet does |
+| `.gitignore` | Ignores everything at the root but `run.sh`, `sources/` and the README, so the extracted site is never committed |
 | `README.md` | This file |
 
 What `run.sh` extracts at the root (and git ignores):
@@ -65,12 +65,12 @@ The pages need a web server: browsers refuse to run them from a `file://` URL.
 
 It works in the folder it is in, so it can be started from anywhere. In order:
 
-1. It reads the archive, `src/net_practice*.tgz` (exactly one), and looks for each of its
+1. It reads the archive, `sources/net_practice*.tgz` (exactly one), and looks for each of its
    files at the root, without the archive's top folder: `net_practice/js/sim.js` is
    `js/sim.js`.
 2. If they are all there, nothing is extracted. If not, it says so, unpacks the archive in
    a temporary folder (removed afterwards) and copies from it the files that are missing:
-   `Netpractice: extracting the site from src/net_practice.1.9.tgz.` for a fresh clone,
+   `Netpractice: extracting the site from sources/net_practice.1.9.tgz.` for a fresh clone,
    `Netpractice: 3 of the 33 files of the site are missing, restoring them from ...` for a
    site that lost a few. A file that is already there is never overwritten. The `run.sh`
    inside the archive is not extracted: this one replaces it.
@@ -89,8 +89,8 @@ archive nothing says what the site is made of, and nothing is removed. Keep one 
 folder: when one stops, it removes the site the other one is serving.
 
 It stops before step 3, with a message, when there is no archive and no `index.html`, when
-`src/` holds two archives, when the archive cannot be read, or when a file in it would leave
-the folder or go into `src/` or `.git` (so an archive can never replace the modules).
+`sources/` holds two archives, when the archive cannot be read, or when a file in it would leave
+the folder or go into `sources/` or `.git` (so an archive can never replace the modules).
 
 `./run.sh --extract` does steps 1 and 2 only: no server, no browser, nothing printed when
 the site is complete, and nothing removed afterwards. It is for a project that uses this
@@ -103,7 +103,7 @@ here.` when there is nothing to remove.
 
 ### How `run.sh` is organized
 
-`run.sh` is only the main. It moves to its own folder, loads the modules of `src/sh/` in this
+`run.sh` is only the main. It moves to its own folder, loads the modules of `sources/sh/` in this
 order (`log`, `archive`, `site`, `destroy`, `server`), and its `main` function does the work:
 `site_ensure` (steps 1 and 2), then `server_run` (step 3). `main` also decides what happens
 when the script ends: it always removes the temporary folder, and when the server was started
@@ -116,21 +116,21 @@ with the name of their module: `log_say`, `log_warn`, `log_fail`, `archive_find`
 `site_extract`, `site_ensure`, `destroy_site`, `server_port`, `server_browser`, `server_run`.
 The few variables they share are in capitals (`ARCHIVE`, `LISTING`, `REL`, `WORK`, `MISSING`,
 `TOTAL`, `REMOVED`, `KEPT`, `SERVER_PORT`) and are listed at the top of the module that sets
-them. To add a module, put the file in `src/sh/` and its name in the `for module in ...` line
+them. To add a module, put the file in `sources/sh/` and its name in the `for module in ...` line
 of `run.sh`.
 
 ### Starting over
 
 To get a file back as the archive has it, delete it and run `./run.sh` again. A file you
 changed is kept by step 4, so delete it by hand too to be rid of the change. To use another
-version of the archive, put the new `net_practice.X.Y.tgz` in `src/` in place of the old one:
+version of the archive, put the new `net_practice.X.Y.tgz` in `sources/` in place of the old one:
 the site is not there between two runs, so the next `./run.sh` extracts the new one (after a
 `./run.sh --extract` that left the old one, do `./run.sh --destroy` first).
 
 Without `run.sh`:
 
 ```sh
-mkdir site && tar -xzf src/net_practice.1.9.tgz -C site --strip-components=1
+mkdir site && tar -xzf sources/net_practice.1.9.tgz -C site --strip-components=1
 cd site && python3 -m http.server 49242    # then open http://localhost:49242
 ```
 

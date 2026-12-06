@@ -46,7 +46,7 @@ site_ensure()
 {
 	archive_find
 	if [ -z "$ARCHIVE" ]; then
-		[ -f index.html ] || log_fail "the site is not here and there is no archive to extract it from (src/net_practice*.tgz)"
+		[ -f index.html ] || log_fail "the site is not here and there is no archive to extract it from (sources/net_practice*.tgz)"
 		return 0
 	fi
 	archive_list
